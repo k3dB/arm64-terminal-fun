@@ -11,6 +11,7 @@ A collection of lightweight command-line utilities written in ARM64 assembly (AA
 | **[`isprime`](isprime/)** | Prime number checker | Accepts 64-bit unsigned integers (`0` to `18446744073709551615`), input sanitization, leading-zero handling, divisibility checks up to the square root. |
 | **[`leapyear`](leapyear/)** | Gregorian calendar leap year evaluator | Command-line argument parsing, 16-bit range validation (`1..65535`), leap year algorithmic checks, leading-zero normalization. |
 | **[`tempconv`](tempconv/)** | Multi-unit temperature conversion tool | Conversions across Celsius, Fahrenheit, and Kelvin; flexible CLI argument ordering; absolute zero validation; half-up / away-from-zero rounding. |
+| **[`radix`](radix/)** | Integer base converter | Accepts 64-bit unsigned integers (`0` to `18446744073709551615`), optional `--bin`/`--oct`/`--dec`/`--hex` flag in either argument order, `0b`/`0o`/`0x` prefixes, underscore separators, output in binary, octal, decimal, and hexadecimal. *(Scaffold only.)* |
 
 ---
 
@@ -34,7 +35,7 @@ xcode-select --install
 
 ## Building and Testing
 
-Each project is self-contained: it has its own `Makefile` and its own `README.md` with detailed build, run, and test instructions (including expected output and exit codes). From the repository root you can build or test any project by entering its directory:
+Each project has its own `Makefile` and `README.md` with detailed build, run, and test instructions (including expected output and exit codes). The Bash assertion helpers shared by all test suites live in `common/`. From the repository root you can build or test any project by entering its directory:
 
 ```bash
 cd <project>
@@ -49,9 +50,12 @@ Each project's README documents specifics such as test timing, reference output,
 
 ## Repository Structure
 
-Each project lives in its own top-level directory and follows the same general layout:
+Each project lives in its own top-level directory and follows the same general layout. Shared test utilities live alongside the projects:
 
 ```text
+common/
+└── assertion_helpers.sh  # Shared Bash CLI assertions
+
 <project>/
 ├── Makefile      # Build rules (as/ld → bin/<project>)
 ├── README.md     # Project-specific docs: usage, build, tests

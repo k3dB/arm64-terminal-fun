@@ -11,7 +11,7 @@ if ! (cd "$RUNNER_DIR/.." && make clean && make); then
     exit 1
 fi
 
-source "$RUNNER_DIR/assertion_helpers.sh"
+source "$RUNNER_DIR/../../common/assertion_helpers.sh"
 
 . "$RUNNER_DIR/base_tests.sh"
 . "$RUNNER_DIR/rounding_tests.sh"

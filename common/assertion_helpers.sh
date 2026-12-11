@@ -1,6 +1,5 @@
-# Asserts that the command returns 0 and matches the expected output.
+# Asserts that a command returns 0 and matches the expected output.
 # Pattern: assert_output <expected_output> <command> <args...>
-# Example: assert_output "7 is a prime number." "$ISPRIME" 7
 assert_output() {
     local expected_output="$1"
     shift
@@ -8,9 +7,8 @@ assert_output() {
     assert_cli 0 "$expected_output" "$@"
 }
 
-# Asserts that the command returns the expected status and output.
+# Asserts that a command returns the expected status and output.
 # Pattern: assert_cli <expected_status> <expected_output> <command> <args...>
-# Example: assert_cli 0 "7 is a prime number." "$ISPRIME" 7
 assert_cli() {
     local expected_status="$1"
     local expected_output="$2"
@@ -39,7 +37,7 @@ assert_cli() {
 
     echo "${RED}FAILURE:${RESET} $*"
     echo "   Expected status: $expected_status; got: $actual_status"
-    echo "   Expected output: $expected_output"
-    echo "   Got output     : $actual_output"
+    echo "   ${GREEN}Expected output:${RESET} $expected_output"
+    echo "   ${RED}Got output     :${RESET} $actual_output"
     return 1
 }

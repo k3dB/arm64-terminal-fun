@@ -34,59 +34,29 @@ xcode-select --install
 
 ## Building and Testing
 
-Each project contains its own `Makefile` and test suite. You can build and test each utility directly from its directory:
+Each project is self-contained: it has its own `Makefile` and its own `README.md` with detailed build, run, and test instructions (including expected output and exit codes). From the repository root you can build or test any project by entering its directory:
 
-### Prime Number Checker
 ```bash
-cd isprime
-make        # Compiles to bin/isprime
-make clean  # Cleans build artifacts
-make test   # Cleans, builds, and runs automated test suite
+cd <project>
+make        # Assembles and links the executable into bin/<project>
+make clean  # Removes build artifacts
+make test   # Cleans, rebuilds, and runs the automated test suite
 ```
 
-### Leap Year Utility
-```bash
-cd leapyear
-make        # Compiles to bin/leapyear
-make clean  # Cleans build artifacts
-make test   # Cleans, builds, and runs automated test suite
-```
-
-### Temperature Converter Utility
-```bash
-cd tempconv
-make        # Compiles to bin/tempconv
-make clean  # Cleans build artifacts
-make test   # Cleans, builds, and runs automated test suite
-```
+Each project's README documents specifics such as test timing, reference output, and usage examples.
 
 ---
 
 ## Repository Structure
 
+Each project lives in its own top-level directory and follows the same general layout:
+
 ```text
-arm64-terminal-fun/
-├── README.md               # Repository documentation
-├── isprime/                # Prime number checker utility
-│   ├── Makefile            # Build configuration
-│   ├── README.md           # Prime number checker documentation
-│   ├── src/
-│   │   └── isprime.s       # Prime checker assembly source code
-│   └── test/               # Test runner and validation scripts
-├── leapyear/               # Leap year calculation utility
-│   ├── Makefile            # Build configuration
-│   ├── README.md           # Leap year documentation
-│   ├── src/
-│   │   └── leapyear.s      # Leap year assembly source code
-│   └── test/               # Test runner and validation scripts
-└── tempconv/               # Temperature conversion utility
-    ├── Makefile            # Build configuration
-    ├── README.md           # Temperature conversion documentation
-    ├── src/
-    │   ├── convert.s       # Conversion formulas and validation
-    │   ├── macros.inc      # Shared assembly macros
-    │   ├── main.s          # Entry point and argument orchestration
-    │   ├── output.s        # Buffer formatting and syscall output
-    │   └── parse.s         # String and flag parsing
-    └── test/               # Test runner and validation suites
+<project>/
+├── Makefile      # Build rules (as/ld → bin/<project>)
+├── README.md     # Project-specific docs: usage, build, tests
+├── src/          # ARM64 assembly sources
+└── test/         # Bash test harnesses
 ```
+
+Each project's own README documents its exact file layout; see the [Projects Overview](#projects-overview) for the list of projects.
